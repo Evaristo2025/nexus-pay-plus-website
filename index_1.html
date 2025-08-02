@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS Pay+ | Sua Carteira Digital Completa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #8B5CF6; --primary-dark: #7C3AED; --primary-light: #A78BFA;
+      --secondary: #06B6D4; --secondary-dark: #0891B2; --accent: #F59E0B;
+      --success: #10B981; --error: #EF4444; --warning: #F59E0B;
+      --white: #ffffff; --gray-50: #F8FAFC; --gray-100: #F1F5F9; --gray-200: #E2E8F0;
+      --gray-300: #CBD5E1; --gray-400: #94A3B8; --gray-500: #64748B; --gray-600: #475569;
+      --gray-700: #334155; --gray-800: #1E293B; --gray-900: #0F172A;
+      --gradient-primary: linear-gradient(135deg, #8B5CF6 0%, #06B6D4 50%, #EC4899 100%);
+      --gradient-secondary: linear-gradient(135deg, #06B6D4 0%, #8B5CF6 100%);
+      --gradient-accent: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
+      --gradient-success: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --shadow-glow: 0 0 20px rgba(139, 92, 246, 0.3);
+      --radius-sm: 6px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 16px; --radius-2xl: 24px;
+      --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: var(--gray-800);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding: 10px;
+    }
+    
+    .app-container {
+      width: 100%;
+      max-width: 450px;
+      background: var(--white);
+      box-shadow: var(--shadow-xl);
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 900px;
+      max-height: 95vh;
+      position: relative;
+    }
+    
+    /* SISTEMA DE TELAS */
+    .screen { 
+      display: none; 
+      height: 100%;
+      flex-direction: column;
+      position: relative;
+    }
+    .screen.active { 
+      display: flex; 
+    }
+    
+    /* TELA DE LOGIN */
+    .login-screen {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      padding: 40px;
+      background: var(--gradient-primary);
+    }
+    
+    .form-container { 
+      text-align: center; 
+      background: var(--white);
+      padding: 40px;
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-xl);
+    }
+    
+    .logo {
+      font-size: 36px; font-weight: 900; 
+      background: var(--gradient-primary);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: 12px;
+    }
+    
+    .tagline { 
+      color: var(--gray-500); font-size: 16px; margin-bottom: 40px; 
+      font-weight: 500;
+    }
+    
+    .form-group { margin-bottom: 24px; text-align: left; }
+    .form-label { 
+      display: block; font-weight: 700; color: var(--gray-700); 
+      margin-bottom: 8px; font-size: 14px; 
+    }
+    
+    .form-input {
+      width: 100%; padding: 16px 20px; border: 2px solid var(--gray-200);
+      border-radius: var(--radius-xl); font-size: 16px; background: var(--white);
+      color: var(--gray-800); transition: all var(--transition-normal);
+    }
+    .form-input:focus { 
+      outline: none; border-color: var(--primary); 
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+      transform: translateY(-2px);
+    }
+    
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 24px; border: none; border-radius: var(--radius-xl);
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: all var(--transition-normal);
+      position: relative; overflow: hidden;
+    }
+    
+    .btn-primary { 
+      background: var(--gradient-primary); color: var(--white); 
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+      width: 100%;
+    }
+    .btn-primary:hover { 
+      transform: translateY(-3px); 
+      box-shadow: var(--shadow-xl), var(--shadow-glow);
+    }
+    
+    .btn-secondary { 
+      background: var(--gradient-secondary); color: var(--white); 
+      box-shadow: var(--shadow-md);
+    }
+    
+    .form-link { margin-top: 32px; font-size: 14px; color: var(--gray-600); }
+    .form-link a { 
+      color: var(--primary); text-decoration: none; font-weight: 700; 
+      cursor: pointer; transition: all var(--transition-normal);
+    }
+    .form-link a:hover { color: var(--primary-dark); }
+    
+    /* LAYOUT PRINCIPAL DO APP */
+    .main-layout {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    
+    .main-header {
+      background: var(--gradient-primary);
+      padding: 24px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+    
+    .main-header::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, var(--white) 100%);
+    }
+    
+    .user-profile { display: flex; align-items: center; gap: 16px; }
+    .user-avatar {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: var(--white); color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 20px;
+      box-shadow: var(--shadow-lg);
+      border: 3px solid rgba(255,255,255,0.3);
+    }
+    
+    .user-info h3 { 
+      font-size: 18px; font-weight: 700; color: var(--white); 
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .user-info p { 
+      font-size: 14px; color: rgba(255,255,255,0.9); 
+      font-weight: 500;
+    }
+    
+    .header-actions { display: flex; gap: 12px; }
+    .header-actions .btn-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(255,255,255,0.2); color: var(--white);
+      border: none; font-size: 20px; cursor: pointer;
+      transition: all var(--transition-normal);
+      backdrop-filter: blur(10px);
+    }
+    .header-actions .btn-icon:hover { 
+      background: rgba(255,255,255,0.3); 
+      transform: scale(1.1);
+    }
+    
+    .screen-content {
+      padding: 20px;
+      overflow-y: auto;
+      flex-grow: 1;
+    }
+    
+    /* NAVEGAÇÃO INFERIOR - 6 ABAS */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px;
+      background: var(--white);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+      border-top: 1px solid var(--gray-100);
+      flex-shrink: 0;
+    }
+    
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 4px; color: var(--gray-400); font-size: 10px;
+      font-weight: 600; text-decoration: none;
+      padding: 8px 4px; border-radius: var(--radius-lg);
+      transition: all var(--transition-normal); min-width: 50px;
+      cursor: pointer; position: relative;
+    }
+    .nav-item.active { 
+      color: var(--primary); 
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(6, 182, 212, 0.1));
+    }
+    .nav-item.active::before {
+      content: ''; position: absolute; top: -2px; left: 50%;
+      transform: translateX(-50%); width: 25px; height: 3px;
+      background: var(--gradient-primary); border-radius: 2px;
+    }
+    .nav-item i { font-size: 18px; }
+    
+    /* COMPONENTES */
+    .balance-card {
+      background: var(--gradient-primary); color: var(--white); text-align: center;
+      padding: 40px 24px; border-radius: var(--radius-2xl); margin-bottom: 24px;
+      position: relative; overflow: hidden;
+      box-shadow: var(--shadow-xl), var(--shadow-glow);
+    }
+    
+    .balance-label { 
+      font-size: 16px; opacity: 0.9; margin-bottom: 12px; 
+      font-weight: 500; position: relative; z-index: 1;
+    }
+    .balance-amount { 
+      font-size: 42px; font-weight: 900; position: relative; z-index: 1;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .quick-actions {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      margin-bottom: 24px; text-align: center;
+    }
+    
+    .action-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      color: var(--gray-700); text-decoration: none; font-weight: 600; font-size: 12px;
+      cursor: pointer; transition: all var(--transition-normal);
+    }
+    
+    .action-icon {
+      width: 64px; height: 64px; background: var(--gradient-secondary); 
+      border-radius: var(--radius-2xl);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; color: var(--white); 
+      box-shadow: var(--shadow-lg);
+      transition: all var(--transition-normal);
+    }
+    
+    .action-btn:hover .action-icon { 
+      transform: translateY(-5px) scale(1.05); 
+      box-shadow: var(--shadow-xl);
+    }
+    
+    .services-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      margin-bottom: 20px;
+    }
+    
+    .service-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; padding: 20px 16px; background: var(--white);
+      border: 2px solid var(--gray-100); border-radius: var(--radius-2xl);
+      color: var(--gray-700); font-weight: 600; cursor: pointer;
+      transition: all var(--transition-normal); text-decoration: none;
+      font-size: 13px; text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .service-btn:hover { 
+      border-color: var(--primary); color: var(--primary); 
+      transform: translateY(-3px); box-shadow: var(--shadow-lg);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(6, 182, 212, 0.05));
+    }
+    
+    .service-btn i { 
+      font-size: 28px; margin-bottom: 4px; 
+      background: var(--gradient-primary);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .card {
+      background: var(--white); border-radius: var(--radius-2xl);
+      padding: 24px; box-shadow: var(--shadow-lg); 
+      border: 1px solid var(--gray-100);
+      transition: all var(--transition-normal);
+      margin-bottom: 20px;
+    }
+    
+    .section-title {
+      font-size: 20px; font-weight: 800; 
+      background: var(--gradient-primary);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: 20px;
+    }
+    
+    /* SEÇÃO DE COMPRAS DESTACADA */
+    .purchases-section {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(6, 182, 212, 0.05));
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-2xl);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    
+    .purchase-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px; border: 1px solid var(--gray-200); 
+      border-radius: var(--radius-lg); margin-bottom: 12px;
+      background: var(--white);
+      transition: all var(--transition-normal);
+    }
+    
+    .purchase-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .status-badge {
+      font-size: 12px; padding: 6px 12px; border-radius: 20px;
+      color: white; font-weight: 600; margin-top: 4px;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    
+    .status-pago { background: var(--success); }
+    .status-processando { background: var(--warning); }
+    .status-enviado { background: var(--secondary); }
+    .status-entregue { background: var(--success); }
+    
+    /* MODAL */
+    .modal {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7); display: flex;
+      align-items: center; justify-content: center; z-index: 999999;
+      backdrop-filter: blur(8px);
+    }
+    .modal.hidden { display: none; }
+    .modal-content {
+      background: var(--white); padding: 32px; border-radius: var(--radius-2xl);
+      width: 90%; max-width: 400px; position: relative; 
+      box-shadow: var(--shadow-xl);
+      max-height: 80vh; overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px; 
+      background: var(--gray-100);
+      border: none; width: 36px; height: 36px; border-radius: 50%;
+      cursor: pointer; color: var(--gray-600);
+      transition: all var(--transition-normal);
+    }
+    .modal-close:hover {
+      background: var(--gray-200);
+      transform: scale(1.1);
+    }
+    .modal-title { 
+      font-size: 24px; font-weight: 800; margin-bottom: 24px;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* CRÉDITOS */
+    .credits {
+      position: fixed !important;
+      bottom: 10px !important;
+      left: 10px !important;
+      background: rgba(0,0,0,0.9) !important;
+      color: white !important;
+      padding: 8px 16px !important;
+      border-radius: 25px !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      z-index: 999999 !important;
+      backdrop-filter: blur(10px) !important;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3) !important;
+      font-family: 'Inter', sans-serif !important;
+    }
+    
+    /* ANIMAÇÕES */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .screen.active { animation: fadeIn 0.5s ease-out; }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- TELA DE LOGIN -->
+    <div id="login-screen" class="screen active">
+      <div class="login-screen">
+        <div class="form-container">
+          <div class="logo">NEXUS Pay+</div>
+          <p class="tagline">Sua carteira digital completa</p>
+          <form id="login-form">
+            <div class="form-group">
+              <label class="form-label" for="username">Usuário</label>
+              <input type="text" id="username" class="form-input" placeholder="Digite seu usuário" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pin">PIN</label>
+              <input type="password" id="pin" class="form-input" placeholder="Digite seu PIN" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Entrar</button>
+            <p class="form-link">Não tem conta? <a id="open-register">Cadastrar agora</a></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- TELA DE CADASTRO -->
+    <div id="register-screen" class="screen">
+      <div class="login-screen">
+        <div class="form-container">
+          <div class="logo">NEXUS Pay+</div>
+          <p class="tagline">Crie sua conta em segundos</p>
+          <form id="register-form">
+            <div class="form-group">
+              <label class="form-label" for="new-username">Nome de usuário</label>
+              <input type="text" id="new-username" class="form-input" placeholder="Escolha um nome de usuário" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new-pin">PIN</label>
+              <input type="password" id="new-pin" class="form-input" placeholder="Crie um PIN de 4 dígitos" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Cadastrar</button>
+            <p class="form-link">Já tem conta? <a id="back-to-login">Fazer login</a></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- TELA PRINCIPAL DO APP -->
+    <div id="main-screen" class="screen">
+      <div class="main-layout">
+        <header class="main-header">
+          <div class="user-profile">
+            <div id="user-avatar" class="user-avatar"></div>
+            <div class="user-info">
+              <h3 id="user-name-header"></h3>
+              <p>Conta Verificada ✓</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button class="btn-icon"><i class="fas fa-bell"></i></button>
+            <button class="btn-icon" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+          </div>
+        </header>
+
+        <div class="screen-content" id="app-content">
+          <!-- Conteúdo será injetado aqui -->
+        </div>
+
+        <nav class="bottom-nav">
+          <div class="nav-item active" data-tab="inicio"><i class="fas fa-home"></i> Início</div>
+          <div class="nav-item" data-tab="servicos"><i class="fas fa-concierge-bell"></i> Serviços</div>
+          <div class="nav-item" data-tab="prestacoes"><i class="fas fa-tools"></i> Prestações</div>
+          <div class="nav-item" data-tab="transferir"><i class="fas fa-paper-plane"></i> Transferir</div>
+          <div class="nav-item" data-tab="marketplace"><i class="fas fa-store"></i> Loja</div>
+          <div class="nav-item" data-tab="perfil"><i class="fas fa-user-circle"></i> Perfil</div>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL GENÉRICO -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close"><i class="fas fa-times"></i></button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- CRÉDITOS -->
+  <div class="credits">
+    💻 Desenvolvido por Evaristo Lopes Ngalanela
+  </div>
+
+  <script>
+    // DADOS GLOBAIS
+    let users = JSON.parse(localStorage.getItem("nexusUsers")) || {};
+    let currentUser = null;
+    let currentTab = 'inicio';
+
+    // FUNÇÕES UTILITÁRIAS
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+      });
+      document.getElementById(screenId).classList.add('active');
+    }
+
+    function showNotification(message, type = 'success') {
+      const notification = document.createElement('div');
+      notification.style.cssText = `
+        position: fixed; top: 20px; left: 50%; transform: translateX(-50%); 
+        padding: 16px 24px; 
+        background: ${type === 'success' ? 'linear-gradient(135deg, #10B981 0%, #059669 100%)' : 'linear-gradient(135deg, #F59E0B 0%, #EF4444 100%)'}; 
+        color: white; border-radius: 16px; 
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); 
+        z-index: 999999; font-weight: 600; 
+        animation: fadeIn 0.3s ease-out;
+        font-family: 'Inter', sans-serif;
+      `;
+      notification.textContent = message;
+      document.body.appendChild(notification);
+      setTimeout(() => notification.remove(), 3000);
+    }
+
+    function formatCurrency(amount) {
+      return `Kz ${amount.toLocaleString('pt-AO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function openModal(title, contentHtml) {
+      const modalBody = document.getElementById('modal-body');
+      modalBody.innerHTML = `<h2 class="modal-title">${title}</h2><div>${contentHtml}</div>`;
+      document.getElementById('modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.add('hidden');
+      document.getElementById('modal-body').innerHTML = '';
+    }
+
+    function addTransaction(description, amount) {
+      const user = users[currentUser];
+      const numericAmount = parseFloat(amount);
+      user.balance += numericAmount;
+      user.transactions.unshift({ 
+        description, 
+        amount: numericAmount,
+        date: new Date().toISOString()
+      });
+      localStorage.setItem("nexusUsers", JSON.stringify(users));
+    }
+
+    // FUNÇÕES DE LOGIN/CADASTRO
+    function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const pin = document.getElementById("pin").value.trim();
+
+      if (!username || !pin) {
+        showNotification("Preencha todos os campos!", 'error');
+        return;
+      }
+
+      if (users[username] && users[username].pin === pin) {
+        currentUser = username;
+        showScreen('main-screen');
+        updateUI();
+        showNotification(`Bem-vindo de volta, ${username}! 🎉`);
+      } else {
+        showNotification("Usuário ou PIN incorretos!", 'error');
+      }
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const newUsername = document.getElementById("new-username").value.trim();
+      const newPin = document.getElementById("new-pin").value.trim();
+
+      if (!newUsername || !newPin) {
+        showNotification("Preencha todos os campos!", 'error');
+        return;
+      }
+
+      if (users[newUsername]) {
+        showNotification("Nome de usuário já existe!", 'error');
+        return;
+      }
+
+      users[newUsername] = {
+        username: newUsername,
+        pin: newPin,
+        balance: 1000.00,
+        transactions: [{ description: "Bônus de cadastro", amount: 1000.00, date: new Date().toISOString() }],
+        affiliateCode: `NEXUS${Math.random().toString(36).substr(2, 6).toUpperCase()}`,
+        affiliateEarnings: 0,
+        referrals: 0,
+        purchases: []
+      };
+      localStorage.setItem("nexusUsers", JSON.stringify(users));
+      showNotification(`Conta criada com sucesso! 🎉`, 'success');
+      showScreen('login-screen');
+
+      // Limpar campos
+      document.getElementById("new-username").value = '';
+      document.getElementById("new-pin").value = '';
+    }
+
+    function updateUI() {
+      if (!currentUser || !users[currentUser]) return;
+      const user = users[currentUser];
+      const initial = user.username.charAt(0).toUpperCase();
+
+      // Header
+      document.getElementById('user-name-header').textContent = user.username;
+      document.getElementById('user-avatar').textContent = initial;
+
+      switchTab('inicio');
+    }
+
+    function switchTab(tabName) {
+      currentTab = tabName;
+      const appContent = document.getElementById('app-content');
+      
+      // Atualizar navegação
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.toggle('active', item.dataset.tab === tabName);
+      });
+      
+      // Renderizar conteúdo da aba
+      if (tabName === 'inicio') {
+        const user = users[currentUser];
+        appContent.innerHTML = `
+          <div class="balance-card">
+            <div class="balance-label">Saldo disponível</div>
+            <div class="balance-amount">${formatCurrency(user.balance)}</div>
+          </div>
+          
+          <div class="quick-actions">
+            <div class="action-btn" onclick="handleAddSaldo()">
+              <div class="action-icon"><i class="fas fa-plus"></i></div>
+              <span>Depositar</span>
+            </div>
+            <div class="action-btn" onclick="handleWithdraw()">
+              <div class="action-icon"><i class="fas fa-money-bill-wave"></i></div>
+              <span>Sacar</span>
+            </div>
+            <div class="action-btn" onclick="handleHistory()">
+              <div class="action-icon"><i class="fas fa-history"></i></div>
+              <span>Histórico</span>
+            </div>
+            <div class="action-btn" onclick="handleAffiliate()">
+              <div class="action-icon"><i class="fas fa-handshake"></i></div>
+              <span>Afiliados</span>
+            </div>
+          </div>
+          
+          <div class="card">
+            <h3 class="section-title">Serviços Rápidos</h3>
+            <div class="services-grid">
+              <div class="service-btn" onclick="handleService('unitel')"><i class="fas fa-phone"></i> Unitel</div>
+              <div class="service-btn" onclick="handleService('dstv')"><i class="fas fa-satellite-dish"></i> DStv</div>
+              <div class="service-btn" onclick="handleService('ende')"><i class="fas fa-lightbulb"></i> ENDE</div>
+              <div class="service-btn" onclick="handleService('epal')"><i class="fas fa-tint"></i> EPAL</div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <h3 class="section-title">Últimas Transações</h3>
+            <div id="transaction-list"></div>
+          </div>
+        `;
+        renderTransactions();
+      } else if (tabName === 'servicos') {
+        appContent.innerHTML = `
+          <h3 class="section-title">Comunicação & Internet</h3>
+          <div class="services-grid">
+            <div class="service-btn" onclick="handleService('unitel')"><i class="fas fa-phone"></i> Unitel</div>
+            <div class="service-btn" onclick="handleService('africell')"><i class="fas fa-signal"></i> Africell</div>
+            <div class="service-btn" onclick="handleService('movicel')"><i class="fas fa-mobile-alt"></i> Movicel</div>
+            <div class="service-btn" onclick="handleService('zap')"><i class="fas fa-wifi"></i> ZAP</div>
+          </div>
+          
+          <h3 class="section-title">Televisão & Entretenimento</h3>
+          <div class="services-grid">
+            <div class="service-btn" onclick="handleService('dstv')"><i class="fas fa-satellite-dish"></i> DStv</div>
+            <div class="service-btn" onclick="handleService('gotv')"><i class="fas fa-tv"></i> GOtv</div>
+            <div class="service-btn" onclick="handleService('zap-tv')"><i class="fas fa-play-circle"></i> ZAP TV</div>
+            <div class="service-btn" onclick="handleService('startimes')"><i class="fas fa-star"></i> StarTimes</div>
+          </div>
+          
+          <h3 class="section-title">Energia & Água</h3>
+          <div class="services-grid">
+            <div class="service-btn" onclick="handleService('ende')"><i class="fas fa-lightbulb"></i> ENDE</div>
+            <div class="service-btn" onclick="handleService('epal')"><i class="fas fa-tint"></i> EPAL</div>
+            <div class="service-btn" onclick="handleService('edel')"><i class="fas fa-bolt"></i> EDEL</div>
+            <div class="service-btn" onclick="handleService('emel')"><i class="fas fa-plug"></i> EMEL</div>
+          </div>
+        `;
+      } else if (tabName === 'prestacoes') {
+        appContent.innerHTML = `
+          <h3 class="section-title">🛠️ Prestações de Serviços</h3>
+          <p style="color: var(--gray-600); margin-bottom: 24px; text-align: center;">Encontre profissionais qualificados para suas necessidades</p>
+          
+          <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--gray-700);">🏠 Casa & Manutenção</h4>
+          <div class="services-grid">
+            <div class="service-btn" onclick="handleServiceProvider('limpeza')"><i class="fas fa-broom"></i> Limpeza Doméstica</div>
+            <div class="service-btn" onclick="handleServiceProvider('manutencao')"><i class="fas fa-tools"></i> Manutenção Geral</div>
+            <div class="service-btn" onclick="handleServiceProvider('pintura')"><i class="fas fa-paint-roller"></i> Pintura</div>
+            <div class="service-btn" onclick="handleServiceProvider('eletricista')"><i class="fas fa-bolt"></i> Eletricista</div>
+          </div>
+          
+          <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--gray-700); margin-top: 24px;">🌿 Jardim & Exterior</h4>
+          <div class="services-grid">
+            <div class="service-btn" onclick="handleServiceProvider('jardinagem')"><i class="fas fa-seedling"></i> Jardinagem</div>
+            <div class="service-btn" onclick="handleServiceProvider('piscina')"><i class="fas fa-swimming-pool"></i> Limpeza Piscina</div>
+            <div class="service-btn" onclick="handleServiceProvider('seguranca')"><i class="fas fa-shield-alt"></i> Segurança</div>
+            <div class="service-btn" onclick="handleServiceProvider('lavagem')"><i class="fas fa-car"></i> Lavagem Auto</div>
+          </div>
+          
+          <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--gray-700); margin-top: 24px;">👨‍💼 Serviços Especializados</h4>
+          <div class="services-grid">
+            <div class="service-btn" onclick="handleServiceProvider('cozinheiro')"><i class="fas fa-utensils"></i> Cozinheiro</div>
+            <div class="service-btn" onclick="handleServiceProvider('motorista')"><i class="fas fa-car-side"></i> Motorista</div>
+            <div class="service-btn" onclick="handleServiceProvider('babysitter')"><i class="fas fa-baby"></i> Babysitter</div>
+            <div class="service-btn" onclick="handleServiceProvider('professor')"><i class="fas fa-chalkboard-teacher"></i> Professor</div>
+          </div>
+        `;
+      } else if (tabName === 'transferir') {
+        appContent.innerHTML = `
+          <div class="card">
+            <h3 class="section-title">💸 Enviar Dinheiro</h3>
+            <div style="margin-bottom: 24px;">
+              <label style="display: block; font-weight: 700; color: var(--gray-700); margin-bottom: 8px; font-size: 14px;">Destinatário</label>
+              <input type="text" id="recipient" class="form-input" placeholder="Nome do usuário ou número" required>
+            </div>
+            <div style="margin-bottom: 24px;">
+              <label style="display: block; font-weight: 700; color: var(--gray-700); margin-bottom: 8px; font-size: 14px;">Valor</label>
+              <input type="number" id="send-amount" class="form-input" placeholder="0,00" required>
+            </div>
+            <button class="btn btn-primary" onclick="handleSendMoney()">
+              <i class="fas fa-paper-plane"></i> Enviar Dinheiro
+            </button>
+          </div>
+          
+          <div class="card">
+            <h3 class="section-title">📱 Transferência por QR Code</h3>
+            <p style="color: var(--gray-600); margin-bottom: 20px;">Escaneie o QR Code do destinatário para transferir rapidamente</p>
+            <button class="btn btn-secondary" onclick="showNotification('Funcionalidade QR Code em desenvolvimento! 📱')">
+              <i class="fas fa-qrcode"></i> Escanear QR Code
+            </button>
+          </div>
+        `;
+      } else if (tabName === 'marketplace') {
+        appContent.innerHTML = `
+          <div class="purchases-section">
+            <h3 class="section-title">🛍️ Minhas Compras</h3>
+            <div id="purchases-list">
+              <div style="text-align: center; color: var(--gray-500); padding: 20px 0;">
+                <i class="fas fa-shopping-bag" style="font-size: 32px; margin-bottom: 12px; opacity: 0.5;"></i>
+                <p>Nenhuma compra realizada ainda.</p>
+                <p style="font-size: 12px; margin-top: 8px;">Suas compras aparecerão aqui com status de entrega</p>
+              </div>
+            </div>
+          </div>
+          
+          <h3 class="section-title">⭐ Produtos em Destaque</h3>
+          <div class="services-grid">
+            <div class="service-btn" onclick="handleProduct('iphone')">📱 iPhone 14 Pro<br><small style="color: var(--primary); font-weight: 800;">Kz 850.000,00</small></div>
+            <div class="service-btn" onclick="handleProduct('macbook')">💻 MacBook Air M2<br><small style="color: var(--primary); font-weight: 800;">Kz 1.200.000,00</small></div>
+            <div class="service-btn" onclick="handleProduct('airpods')">🎧 AirPods Pro<br><small style="color: var(--primary); font-weight: 800;">Kz 180.000,00</small></div>
+            <div class="service-btn" onclick="handleProduct('nike')">👟 Nike Air Max<br><small style="color: var(--primary); font-weight: 800;">Kz 85.000,00</small></div>
+          </div>
+          
+          <h3 class="section-title">🏪 Categorias</h3>
+          <div class="services-grid">
+            <div class="service-btn"><i class="fas fa-laptop"></i> Eletrônicos</div>
+            <div class="service-btn"><i class="fas fa-tshirt"></i> Moda & Estilo</div>
+            <div class="service-btn"><i class="fas fa-home"></i> Casa & Jardim</div>
+            <div class="service-btn"><i class="fas fa-dumbbell"></i> Esportes</div>
+          </div>
+        `;
+        renderPurchases();
+      } else if (tabName === 'perfil') {
+        const user = users[currentUser];
+        const initial = user.username.charAt(0).toUpperCase();
+        appContent.innerHTML = `
+          <div style="text-align: center; margin-bottom: 32px;">
+            <div style="width: 90px; height: 90px; border-radius: 50%; background: var(--gradient-primary); color: var(--white); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 36px; margin-bottom: 16px; border: 4px solid var(--white); box-shadow: var(--shadow-lg);">${initial}</div>
+            <h2 style="font-size: 22px; font-weight: 700;">${user.username}</h2>
+            <p style="font-size: 14px; color: var(--gray-500);">@${user.username}</p>
+          </div>
+          
+          <div class="card">
+            <h3 class="section-title">💳 Conta & Saldo</h3>
+            <div style="padding: 16px; background: var(--gray-50); border-radius: var(--radius-lg); margin-bottom: 16px;">
+              <p style="font-size: 14px; color: var(--gray-600); margin-bottom: 4px;">Saldo Atual</p>
+              <p style="font-size: 24px; font-weight: 800; color: var(--primary);">${formatCurrency(user.balance)}</p>
+            </div>
+            <div style="display: grid; gap: 12px;">
+              <div style="padding: 16px; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); cursor: pointer;" onclick="handleAddSaldo()">
+                <i class="fas fa-credit-card" style="color: var(--primary); margin-right: 12px;"></i> Cartões e Contas
+              </div>
+              <div style="padding: 16px; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); cursor: pointer;" onclick="handleHistory()">
+                <i class="fas fa-chart-bar" style="color: var(--primary); margin-right: 12px;"></i> Relatórios Financeiros
+              </div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <h3 class="section-title">🔒 Perfil & Segurança</h3>
+            <div style="display: grid; gap: 12px;">
+              <div style="padding: 16px; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); cursor: pointer;">
+                <i class="fas fa-user-edit" style="color: var(--primary); margin-right: 12px;"></i> Editar Perfil
+              </div>
+              <div style="padding: 16px; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); cursor: pointer;">
+                <i class="fas fa-lock" style="color: var(--primary); margin-right: 12px;"></i> Alterar PIN
+              </div>
+              <div style="padding: 16px; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); cursor: pointer;">
+                <i class="fas fa-shield-alt" style="color: var(--primary); margin-right: 12px;"></i> Autenticação 2FA
+              </div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <h3 class="section-title">💼 Negócios</h3>
+            <div style="display: grid; gap: 12px;">
+              <div style="padding: 16px; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); cursor: pointer;" onclick="handleAffiliate()">
+                <i class="fas fa-handshake" style="color: var(--primary); margin-right: 12px;"></i> Programa de Afiliados
+              </div>
+              <div style="padding: 16px; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); cursor: pointer;">
+                <i class="fas fa-store" style="color: var(--primary); margin-right: 12px;"></i> Minha Loja
+              </div>
+              <div style="padding: 16px; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); cursor: pointer;">
+                <i class="fas fa-chart-line" style="color: var(--primary); margin-right: 12px;"></i> Análise de Vendas
+              </div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div style="padding: 16px; border: 1px solid var(--error); border-radius: var(--radius-lg); cursor: pointer; color: var(--error);" onclick="logout()">
+              <i class="fas fa-sign-out-alt" style="margin-right: 12px;"></i> Sair da Conta
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderTransactions() {
+      const user = users[currentUser];
+      const listElement = document.getElementById('transaction-list');
+      if (!listElement) return;
+      
+      listElement.innerHTML = "";
+      if (user.transactions.length === 0) {
+        listElement.innerHTML = `<p style="text-align:center; color: var(--gray-500); padding: 20px 0;">Nenhuma transação ainda.</p>`;
+        return;
+      }
+      
+      user.transactions.slice(0, 5).forEach(t => {
+        const isPositive = t.amount > 0;
+        const div = document.createElement("div");
+        div.style.cssText = "display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--gray-100);";
+        div.innerHTML = `
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <div style="width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--white); background: ${isPositive ? 'var(--gradient-success)' : 'var(--gradient-accent)'};">
+              <i class="fas ${isPositive ? 'fa-arrow-down' : 'fa-arrow-up'}"></i>
+            </div>
+            <div>
+              <h4 style="font-size: 15px; font-weight: 600;">${t.description}</h4>
+              <p style="font-size: 13px; color: var(--gray-500);">${new Date(t.date).toLocaleDateString('pt-AO')}</p>
+            </div>
+          </div>
+          <div style="font-weight: 800; font-size: 15px; color: ${isPositive ? 'var(--success)' : 'var(--error)'};">
+            ${isPositive ? '+' : ''}${formatCurrency(Math.abs(t.amount))}
+          </div>
+        `;
+        listElement.appendChild(div);
+      });
+    }
+
+    function renderPurchases() {
+      const user = users[currentUser];
+      const listElement = document.getElementById('purchases-list');
+      if (!listElement) return;
+      
+      listElement.innerHTML = "";
+      if (user.purchases.length === 0) {
+        listElement.innerHTML = `<div style="text-align: center; color: var(--gray-500); padding: 20px 0;">
+                <i class="fas fa-shopping-bag" style="font-size: 32px; margin-bottom: 12px; opacity: 0.5;"></i>
+                <p>Nenhuma compra realizada ainda.</p>
+                <p style="font-size: 12px; margin-top: 8px;">Suas compras aparecerão aqui com status de entrega</p>
+              </div>`;
+        return;
+      }
+      
+      user.purchases.forEach(purchase => {
+        const div = document.createElement("div");
+        div.className = "purchase-item";
+        
+        let statusClass = '';
+        switch(purchase.status) {
+          case 'Pago': statusClass = 'status-pago'; break;
+          case 'Processando': statusClass = 'status-processando'; break;
+          case 'Enviado': statusClass = 'status-enviado'; break;
+          case 'Entregue': statusClass = 'status-entregue'; break;
+          default: statusClass = 'status-processando';
+        }
+
+        div.innerHTML = `
+          <div>
+            <h4 style="font-size: 15px; font-weight: 600;">${purchase.name}</h4>
+            <p style="font-size: 13px; color: var(--gray-500);">Pedido #${purchase.id}</p>
+            <p style="font-size: 13px; color: var(--gray-500);">${new Date(purchase.date).toLocaleDateString('pt-AO')}</p>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-weight: 800; font-size: 15px; color: var(--primary);">${formatCurrency(purchase.price)}</div>
+            <div class="status-badge ${statusClass}">${purchase.status}</div>
+          </div>
+        `;
+        listElement.appendChild(div);
+      });
+    }
+
+    // FUNÇÕES DE FUNCIONALIDADES
+    function handleAddSaldo() {
+      const content = `
+        <p style="margin-bottom: 24px; color: var(--gray-600);">Como deseja depositar?</p>
+        <div style="display: grid; gap: 16px;">
+          <button class="btn btn-primary" onclick="handleExpressDeposit()">
+            <i class="fas fa-mobile-alt"></i> Multicaixa Express
+          </button>
+          <button class="btn btn-secondary" onclick="handleReferenceDeposit()">
+            <i class="fas fa-barcode"></i> Entidade e Referência
+          </button>
+        </div>
+      `;
+      openModal("Adicionar Saldo", content);
+    }
+
+    function handleExpressDeposit() {
+      const content = `
+        <div style="margin-bottom: 20px;">
+          <div style="display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px;">
+            <div style="width: 36px; height: 36px; background: var(--gradient-primary); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0;">1</div>
+            <div>
+              <h4 style="font-size: 16px; font-weight: 700;">Inicie o pagamento</h4>
+              <p style="font-size: 14px; color: var(--gray-600);">No seu app Multicaixa Express, escolha "Pagamentos por Referência".</p>
+            </div>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px;">
+            <div style="width: 36px; height: 36px; background: var(--gradient-primary); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0;">2</div>
+            <div>
+              <h4 style="font-size: 16px; font-weight: 700;">Use o seu número</h4>
+              <p style="font-size: 14px; color: var(--gray-600);">Na referência, insira o seu número de telefone associado à NEXUS.</p>
+            </div>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px;">
+            <div style="width: 36px; height: 36px; background: var(--gradient-primary); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0;">3</div>
+            <div>
+              <h4 style="font-size: 16px; font-weight: 700;">Confirme o Débito</h4>
+              <p style="font-size: 14px; color: var(--gray-600);">O valor será debitado e creditado instantaneamente na sua conta NEXUS.</p>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="closeModal()">Entendi</button>
+      `;
+      openModal("Depósito via Express", content);
+    }
+
+    function handleReferenceDeposit() {
+      const referenceCode = Math.random().toString(36).substr(2, 9).toUpperCase();
+      const entityCode = "00123";
+      const content = `
+        <p>Use os dados abaixo em qualquer Multicaixa ou no seu Home Banking.</p>
+        <div style="background: var(--gradient-secondary); border-radius: var(--radius-lg); padding: 24px; text-align: center; margin: 20px 0; color: var(--white);">
+          <p style="font-size:14px; opacity: 0.8;">Entidade</p>
+          <p style="font-size: 28px; font-weight: 900; font-family: 'Courier New', monospace;">${entityCode}</p>
+        </div>
+        <div style="background: var(--gradient-secondary); border-radius: var(--radius-lg); padding: 24px; text-align: center; margin: 20px 0; color: var(--white);">
+          <p style="font-size:14px; opacity: 0.8;">Referência</p>
+          <p style="font-size: 28px; font-weight: 900; font-family: 'Courier New', monospace;">${referenceCode}</p>
+        </div>
+        <div style="margin-bottom: 24px;">
+          <label style="display: block; font-weight: 700; color: var(--gray-700); margin-bottom: 8px; font-size: 14px;">Valor a Depositar</label>
+          <input type="number" id="deposit-amount" class="form-input" placeholder="0,00" required>
+        </div>
+        <button class="btn btn-primary" onclick="confirmDeposit()">Confirmar Depósito</button>
+      `;
+      openModal("Depósito por Referência", content);
+    }
+
+    function confirmDeposit() {
+      const amount = parseFloat(document.getElementById('deposit-amount').value);
+      if (amount > 0) {
+        addTransaction("Depósito por Referência", amount);
+        updateUI();
+        closeModal();
+        showNotification(`${formatCurrency(amount)} adicionado com sucesso! 💰`);
+      } else {
+        showNotification("Por favor, insira um valor válido.", 'error');
+      }
+    }
+
+    function handleWithdraw() {
+      showNotification("Funcionalidade de saque em desenvolvimento! 🚧");
+    }
+
+    function handleHistory() {
+      const user = users[currentUser];
+      let content = `<div style="max-height: 400px; overflow-y: auto;">`;
+      
+      if (user.transactions.length === 0) {
+        content += `<p style="text-align: center; color: var(--gray-500); padding: 40px 0;">Nenhuma transação ainda.</p>`;
+      } else {
+        user.transactions.forEach(t => {
+          const isPositive = t.amount > 0;
+          content += `
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--gray-100);">
+              <div>
+                <h4 style="font-size: 15px; font-weight: 600;">${t.description}</h4>
+                <p style="font-size: 13px; color: var(--gray-500);">${new Date(t.date).toLocaleDateString('pt-AO')}</p>
+              </div>
+              <div style="font-weight: 800; font-size: 15px; color: ${isPositive ? 'var(--success)' : 'var(--error)'};">
+                ${isPositive ? '+' : ''}${formatCurrency(Math.abs(t.amount))}
+              </div>
+            </div>
+          `;
+        });
+      }
+      
+      content += `</div>`;
+      openModal("Histórico de Transações", content);
+    }
+
+    function handleAffiliate() {
+      const user = users[currentUser];
+      const content = `
+        <div style="background: var(--gradient-primary); color: var(--white); padding: 24px; border-radius: var(--radius-2xl); margin-bottom: 20px; text-align: center;">
+          <h3 style="margin-bottom: 16px; font-size: 20px;">🤝 Programa de Afiliados</h3>
+          <p style="margin-bottom: 16px; opacity: 0.9;">Convide amigos e ganhe comissões em vendas!</p>
+          <div style="background: rgba(255,255,255,0.2); padding: 16px; border-radius: var(--radius-lg); margin: 16px 0; font-family: 'Courier New', monospace; font-size: 18px; font-weight: 800;">${user.affiliateCode}</div>
+          <button class="btn btn-secondary" onclick="navigator.clipboard.writeText('${user.affiliateCode}').then(() => showNotification('Código copiado! 📋'))">
+            <i class="fas fa-copy"></i> Copiar Código
+          </button>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px;">
+            <div style="background: rgba(255,255,255,0.1); padding: 16px; border-radius: var(--radius-lg); text-align: center;">
+              <div style="font-size: 24px; font-weight: 800; margin-bottom: 4px;">${user.referrals || 0}</div>
+              <div style="font-size: 12px; opacity: 0.9;">Indicações</div>
+            </div>
+            <div style="background: rgba(255,255,255,0.1); padding: 16px; border-radius: var(--radius-lg); text-align: center;">
+              <div style="font-size: 24px; font-weight: 800; margin-bottom: 4px;">${formatCurrency(user.affiliateEarnings || 0)}</div>
+              <div style="font-size: 12px; opacity: 0.9;">Ganhos</div>
+            </div>
+          </div>
+        </div>
+        <p style="font-size: 14px; color: var(--gray-600);">Compartilhe produtos com seu código e ganhe de 3% a 10% em cada venda realizada!</p>
+      `;
+      openModal("Programa de Afiliados", content);
+    }
+
+    function handleService(service) {
+      const serviceNames = {
+        'unitel': 'Unitel',
+        'africell': 'Africell',
+        'movicel': 'Movicel',
+        'dstv': 'DStv',
+        'gotv': 'GOtv',
+        'ende': 'ENDE',
+        'epal': 'EPAL',
+        'zap': 'ZAP',
+        'zap-tv': 'ZAP TV',
+        'startimes': 'StarTimes',
+        'edel': 'EDEL',
+        'emel': 'EMEL'
+      };
+      
+      const serviceName = serviceNames[service] || service;
+      
+      const content = `
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--gray-100);">
+          <div style="width: 60px; height: 60px; background: var(--gradient-primary); border-radius: var(--radius-xl); display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--white);">
+            <i class="fas ${service === 'unitel' ? 'fa-phone' : service === 'dstv' ? 'fa-satellite-dish' : service === 'ende' ? 'fa-lightbulb' : 'fa-cog'}"></i>
+          </div>
+          <div>
+            <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">${serviceName}</h3>
+            <p style="font-size: 14px; color: var(--gray-500);">Recarga rápida e segura</p>
+          </div>
+        </div>
+        
+        <div style="margin-bottom: 24px;">
+          <label style="display: block; font-weight: 700; color: var(--gray-700); margin-bottom: 8px; font-size: 14px;">Número/Conta</label>
+          <input type="text" id="service-number" class="form-input" placeholder="Digite o número ou conta" required>
+        </div>
+        
+        <div style="margin-bottom: 24px;">
+          <label style="display: block; font-weight: 700; color: var(--gray-700); margin-bottom: 8px; font-size: 14px;">Valor</label>
+          <input type="number" id="service-amount" class="form-input" placeholder="0,00" required>
+        </div>
+        
+        <button class="btn btn-primary" onclick="confirmService('${service}', '${serviceName}')">
+          <i class="fas fa-check"></i> Confirmar ${serviceName === 'ENDE' || serviceName === 'EPAL' ? 'Pagamento' : 'Recarga'}
+        </button>
+      `;
+      
+      openModal(`${serviceName} - ${serviceName === 'ENDE' || serviceName === 'EPAL' ? 'Pagamento' : 'Recarga'}`, content);
+    }
+
+    function confirmService(service, serviceName) {
+      const number = document.getElementById('service-number').value.trim();
+      const amount = parseFloat(document.getElementById('service-amount').value);
+      const user = users[currentUser];
+      
+      if (!number || !amount || amount <= 0) {
+        showNotification("Preencha todos os campos corretamente.", 'error');
+        return;
+      }
+      
+      if (amount > user.balance) {
+        showNotification("Saldo insuficiente! 💸", 'error');
+        return;
+      }
+      
+      addTransaction(`${serviceName} - ${number}`, -amount);
+      updateUI();
+      closeModal();
+      showNotification(`${serviceName === 'ENDE' || serviceName === 'EPAL' ? 'Pagamento' : 'Recarga'} de ${formatCurrency(amount)} realizada com sucesso! ✅`);
+    }
+
+    function handleServiceProvider(service) {
+      const serviceNames = {
+        'limpeza': 'Serviços de Limpeza Doméstica',
+        'manutencao': 'Manutenção Residencial',
+        'jardinagem': 'Jardinagem e Paisagismo',
+        'pintura': 'Pintura Residencial',
+        'eletricista': 'Serviços Elétricos',
+        'piscina': 'Limpeza e Manutenção de Piscina',
+        'seguranca': 'Segurança Residencial',
+        'lavagem': 'Lavagem de Automóveis',
+        'cozinheiro': 'Chef/Cozinheiro Particular',
+        'motorista': 'Motorista Particular',
+        'babysitter': 'Babysitter/Cuidador',
+        'professor': 'Professor Particular'
+      };
+      
+      const serviceName = serviceNames[service] || service;
+      
+      const content = `
+        <div style="margin-bottom: 24px;">
+          <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 16px;">${serviceName}</h3>
+          <p style="color: var(--gray-600); margin-bottom: 20px;">Agende um profissional qualificado para atender suas necessidades.</p>
+        </div>
+        
+        <div style="margin-bottom: 24px;">
+          <label style="display: block; font-weight: 700; color: var(--gray-700); margin-bottom: 8px; font-size: 14px;">Endereço</label>
+          <input type="text" id="service-address" class="form-input" placeholder="Digite seu endereço completo" required>
+        </div>
+        
+        <div style="margin-bottom: 24px;">
+          <label style="display: block; font-weight: 700; color: var(--gray-700); margin-bottom: 8px; font-size: 14px;">Data Preferida</label>
+          <input type="date" id="service-date" class="form-input" required>
+        </div>
+        
+        <div style="margin-bottom: 24px;">
+          <label style="display: block; font-weight: 700; color: var(--gray-700); margin-bottom: 8px; font-size: 14px;">Horário Preferido</label>
+          <select id="service-time" class="form-input" required>
+            <option value="">Selecione o horário</option>
+            <option value="manha">Manhã (08:00 - 12:00)</option>
+            <option value="tarde">Tarde (13:00 - 17:00)</option>
+            <option value="noite">Noite (18:00 - 22:00)</option>
+          </select>
+        </div>
+        
+        <div style="margin-bottom: 24px;">
+          <label style="display: block; font-weight: 700; color: var(--gray-700); margin-bottom: 8px; font-size: 14px;">Descrição do Serviço</label>
+          <textarea id="service-description" class="form-input" placeholder="Descreva detalhadamente o que precisa ser feito..." rows="3" required></textarea>
+        </div>
+        
+        <button class="btn btn-primary" onclick="confirmServiceProvider('${service}', '${serviceName}')">
+          <i class="fas fa-calendar-check"></i> Agendar Serviço
+        </button>
+      `;
+      
+      openModal(`Agendar ${serviceName}`, content);
+    }
+
+    function confirmServiceProvider(service, serviceName) {
+      const address = document.getElementById('service-address').value.trim();
+      const date = document.getElementById('service-date').value;
+      const time = document.getElementById('service-time').value;
+      const description = document.getElementById('service-description').value.trim();
+      
+      if (!address || !date || !time || !description) {
+        showNotification("Preencha todos os campos!", 'error');
+        return;
+      }
+      
+      const timeLabels = {
+        'manha': 'Manhã (08:00 - 12:00)',
+        'tarde': 'Tarde (13:00 - 17:00)',
+        'noite': 'Noite (18:00 - 22:00)'
+      };
+      
+      closeModal();
+      showNotification(`${serviceName} agendado para ${new Date(date).toLocaleDateString('pt-AO')} no período da ${timeLabels[time]}! 📅`);
+    }
+
+    function handleSendMoney() {
+      const recipient = document.getElementById('recipient').value.trim();
+      const amount = parseFloat(document.getElementById('send-amount').value);
+      const user = users[currentUser];
+      
+      if (!recipient || !amount || amount <= 0) {
+        showNotification("Preencha todos os campos corretamente.", 'error');
+        return;
+      }
+      
+      if (amount > user.balance) {
+        showNotification("Saldo insuficiente! 💸", 'error');
+        return;
+      }
+      
+      addTransaction(`Transferência para ${recipient}`, -amount);
+      updateUI();
+      showNotification(`${formatCurrency(amount)} enviado para ${recipient} com sucesso! 💸`);
+      
+      // Limpar campos
+      document.getElementById('recipient').value = '';
+      document.getElementById('send-amount').value = '';
+    }
+
+    function handleProduct(product) {
+      const products = {
+        'iphone': { name: 'iPhone 14 Pro', price: 850000, icon: '📱' },
+        'macbook': { name: 'MacBook Air M2', price: 1200000, icon: '💻' },
+        'airpods': { name: 'AirPods Pro', price: 180000, icon: '🎧' },
+        'nike': { name: 'Nike Air Max', price: 85000, icon: '👟' }
+      };
+      
+      const productData = products[product];
+      if (!productData) return;
+      
+      const content = `
+        <div style="text-align: center;">
+          <div style="font-size: 64px; margin-bottom: 16px;">${productData.icon}</div>
+          <h3 style="margin-bottom: 8px;">${productData.name}</h3>
+          <p style="font-size: 24px; font-weight: 800; color: var(--primary); margin-bottom: 20px;">${formatCurrency(productData.price)}</p>
+          
+          <div style="display: grid; gap: 12px;">
+            <button class="btn btn-primary" onclick="buyProduct('${product}')">
+              <i class="fas fa-shopping-cart"></i> Comprar Agora
+            </button>
+            <button class="btn btn-secondary" onclick="becomeAffiliate('${product}')">
+              <i class="fas fa-handshake"></i> Ser Afiliado
+            </button>
+          </div>
+        </div>
+      `;
+      openModal("Detalhes do Produto", content);
+    }
+
+    function buyProduct(product) {
+      const products = {
+        'iphone': { name: 'iPhone 14 Pro', price: 850000, icon: '📱' },
+        'macbook': { name: 'MacBook Air M2', price: 1200000, icon: '💻' },
+        'airpods': { name: 'AirPods Pro', price: 180000, icon: '🎧' },
+        'nike': { name: 'Nike Air Max', price: 85000, icon: '👟' }
+      };
+      
+      const productData = products[product];
+      const user = users[currentUser];
+      
+      if (productData.price > user.balance) {
+        showNotification("Saldo insuficiente para esta compra! 💸", 'error');
+        return;
+      }
+      
+      // Adicionar compra ao histórico
+      if (!user.purchases) user.purchases = [];
+      const purchaseId = Math.random().toString(36).substr(2, 8).toUpperCase();
+      user.purchases.unshift({
+        id: purchaseId,
+        name: productData.name,
+        price: productData.price,
+        date: new Date().toISOString(),
+        status: 'Pago'
+      });
+      
+      // Simular mudança de status após alguns segundos
+      setTimeout(() => {
+        const purchase = user.purchases.find(p => p.id === purchaseId);
+        if (purchase) {
+          purchase.status = 'Processando';
+          localStorage.setItem("nexusUsers", JSON.stringify(users));
+          if (currentTab === 'marketplace') renderPurchases();
+        }
+      }, 3000);
+      
+      setTimeout(() => {
+        const purchase = user.purchases.find(p => p.id === purchaseId);
+        if (purchase) {
+          purchase.status = 'Enviado';
+          localStorage.setItem("nexusUsers", JSON.stringify(users));
+          if (currentTab === 'marketplace') renderPurchases();
+        }
+      }, 8000);
+      
+      setTimeout(() => {
+        const purchase = user.purchases.find(p => p.id === purchaseId);
+        if (purchase) {
+          purchase.status = 'Entregue';
+          localStorage.setItem("nexusUsers", JSON.stringify(users));
+          if (currentTab === 'marketplace') renderPurchases();
+        }
+      }, 15000);
+      
+      addTransaction(`Compra: ${productData.name}`, -productData.price);
+      updateUI();
+      closeModal();
+      showNotification(`${productData.name} comprado com sucesso! 🛍️`);
+    }
+
+    function becomeAffiliate(product) {
+      const products = {
+        'iphone': { name: 'iPhone 14 Pro', price: 850000, commission: 0.05 },
+        'macbook': { name: 'MacBook Air M2', price: 1200000, commission: 0.03 },
+        'airpods': { name: 'AirPods Pro', price: 180000, commission: 0.08 },
+        'nike': { name: 'Nike Air Max', price: 85000, commission: 0.10 }
+      };
+      
+      const productData = products[product];
+      const user = users[currentUser];
+      const affiliateLink = `https://nexuspay.com/p/${product}?ref=${user.affiliateCode}`;
+      
+      const content = `
+        <div style="text-align: center; margin-bottom: 24px;">
+          <h3 style="margin-bottom: 16px;">🤝 Tornar-se Afiliado</h3>
+          <p style="color: var(--gray-600); margin-bottom: 20px;">Ganhe ${(productData.commission * 100).toFixed(0)}% de comissão vendendo ${productData.name}!</p>
+          
+          <div style="background: var(--gray-50); padding: 16px; border-radius: var(--radius-lg); margin-bottom: 20px;">
+            <p style="font-size: 14px; color: var(--gray-600); margin-bottom: 8px;">Seu Link de Afiliado:</p>
+            <p style="font-size: 12px; word-break: break-all; background: white; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--gray-200);">${affiliateLink}</p>
+          </div>
+          
+          <div style="background: var(--gradient-success); color: white; padding: 16px; border-radius: var(--radius-lg); margin-bottom: 20px;">
+            <p style="font-size: 14px; margin-bottom: 4px;">Comissão por Venda</p>
+            <p style="font-size: 24px; font-weight: 800;">${formatCurrency(productData.price * productData.commission)}</p>
+          </div>
+          
+          <button class="btn btn-primary" onclick="copyAffiliateLink('${affiliateLink}')">
+            <i class="fas fa-copy"></i> Copiar Link
+          </button>
+        </div>
+      `;
+      
+      openModal("Programa de Afiliados", content);
+    }
+
+    function copyAffiliateLink(link) {
+      navigator.clipboard.writeText(link).then(() => {
+        showNotification("Link de afiliado copiado! 📋");
+        closeModal();
+      });
+    }
+
+    // FUNÇÃO GLOBAL PARA LOGOUT
+    function logout() {
+      currentUser = null;
+      showScreen('login-screen');
+      showNotification("Sessão terminada com sucesso! 👋");
+      
+      // Limpar campos de login
+      document.getElementById("username").value = '';
+      document.getElementById("pin").value = '';
+    }
+
+    // INICIALIZAÇÃO
+    document.addEventListener('DOMContentLoaded', function() {
+      // Event listeners
+      document.getElementById('login-form').addEventListener('submit', handleLogin);
+      document.getElementById('register-form').addEventListener('submit', handleRegister);
+      document.getElementById('open-register').addEventListener('click', () => showScreen('register-screen'));
+      document.getElementById('back-to-login').addEventListener('click', () => showScreen('login-screen'));
+      
+      // Modal
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      document.getElementById('modal').addEventListener('click', (e) => {
+        if (e.target.id === 'modal') closeModal();
+      });
+      
+      // Navegação
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+          e.preventDefault();
+          switchTab(item.dataset.tab);
+        });
+      });
+      
+      // Garantir que apenas a tela de login está visível
+      showScreen('login-screen');
+    });
+  </script>
+</body>
+</html>
+
